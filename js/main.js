@@ -441,3 +441,45 @@ if (!hayMouse) {
     }
     moverCursor();
 }
+
+
+// ---------- Videos ----------
+// Los videos pesan varios MB, así que no se descargan hasta que se les da "play".
+// Solo la animación corta (5 s) se carga y se repite sola cuando entra en pantalla.
+const todosLosVideos = document.querySelectorAll(".audiovisual video");
+
+// Al reproducir uno, se pausan los demás (que no suenen dos a la vez)
+for (const video of todosLosVideos) {
+    video.addEventListener("play", function () {
+        for (const otro of todosLosVideos) {
+            if (otro !== video && !otro.muted) {
+                otro.pause();
+            }
+        }
+    });
+}
+
+const animacion = document.querySelector(".audiovisual__animacion");
+if (animacion) {
+    if (reducirMovimiento) {
+        // Si la persona pidió menos movimiento, no se reproduce sola: queda con controles
+        animacion.src = animacion.dataset.src;
+        animacion.controls = true;
+        animacion.loop = false;
+    } else {
+        new IntersectionObserver(function (entradas) {
+            for (const entrada of entradas) {
+                if (entrada.isIntersecting) {
+                    if (!animacion.src) {
+                        animacion.src = animacion.dataset.src;
+                    }
+                    animacion.play().catch(function () {
+                        // el navegador puede bloquear el autoplay: queda el póster
+                    });
+                } else {
+                    animacion.pause();
+                }
+            }
+        }, { threshold: 0.3 }).observe(animacion);
+    }
+}

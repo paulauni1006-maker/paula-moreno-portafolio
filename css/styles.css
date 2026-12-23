@@ -833,3 +833,10 @@ body::after {
     .experiencia__tarjetas { grid-template-columns: 1fr; }
     .dragonfly__fotos--2 { grid-template-columns: 1fr; }
 }
+
+
+/* ---------- Videos ---------- */
+.audiovisual video { display: block; width: 100%; height: auto; background: #000; }
+.audiovisual__celular video { border-radius: 0; }
+.audiovisual__animacion { border-radius: 10px; }
+.audiovisual__townhall video { border-radius: 10px; }

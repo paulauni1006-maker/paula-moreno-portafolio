@@ -21,6 +21,8 @@ const secciones = {
     inicio: "Inicio",
     "quien-soy": "Quién soy",
     habilidades: "Quién soy",   // habilidades pertenece al bloque "Quién soy"
+    "im-paula": "Quién soy",
+    experiencia: "Quién soy",
     proyectos: "Proyectos",
     packaging: "Proyectos",
     editorial: "Proyectos",
@@ -306,7 +308,8 @@ setTimeout(terminarCarga, 5000); // por si alguna imagen tarda demasiado
 const gruposEscalonados = [
     ".pills li", ".iconos li", ".tipografias li", ".paleta li",
     ".latas img", ".paginas > img", ".paginas__doble", ".fila img",
-    ".corporativo figure", ".dragonfly__mockups img", ".dragonfly__fotos img"
+    ".corporativo figure", ".dragonfly__mockups img", ".dragonfly__fotos img",
+    ".experiencia__tarjeta", ".ingles__fotos img"
 ];
 
 for (const selector of gruposEscalonados) {

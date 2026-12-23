@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAVIS Visual Studio | Paula Moreno</title>
+    <meta name="description" content="Portafolio de Paula Moreno, diseñadora gráfica: branding, diseño editorial y comunicación corporativa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Playfair+Display:ital,wght@1,700;1,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.classList.add("js");
+        try { if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro"; } catch (e) {}
+    </script>
+    <script>
+        // Three.js (para la lata 3D): copia local cuando hay servidor (Vercel, Live Server)
+        // y copia de internet cuando se abre el archivo con doble clic (file://),
+        // porque los navegadores no dejan cargar módulos locales desde file://.
+        (function () {
+            var local = location.protocol !== "file:";
+            var base = local ? "vendor/three/" : "https://cdn.jsdelivr.net/npm/three@0.170.0/";
+            var mapa = { imports: {
+                "three": base + (local ? "three.module.js" : "build/three.module.js"),
+                "three/addons/": base + (local ? "addons/" : "examples/jsm/")
+            } };
+            if (local) {
+                mapa.imports["three"] = new URL(mapa.imports["three"], document.baseURI).href;
+                mapa.imports["three/addons/"] = new URL(mapa.imports["three/addons/"], document.baseURI).href;
+            }
+            var s = document.createElement("script");
+            s.type = "importmap";
+            s.textContent = JSON.stringify(mapa);
+            document.head.appendChild(s);
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Pantalla de carga -->
+    <div class="cargando" id="cargando" aria-hidden="true">
+        <img src="img/logo_pavis.png" alt="">
+        <p>LO TUYO, HECHO ARTE</p>
+    </div>
+
+    <!-- Cursor personalizado (solo con mouse) -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__aro"></span><span class="cursor__texto" id="cursorTexto"></span></div>
+
+    <!-- NAVEGACIÓN -->
+    <header class="header" id="header">
+        <a href="#inicio" class="header__logo">PAVIS<br>VISUAL<br>STUDIO</a>
+        <nav class="nav" id="nav" aria-label="Principal">
+            <a href="#inicio" class="nav__link" data-seccion="inicio">Inicio</a>
+            <a href="#quien-soy" class="nav__link" data-seccion="quien-soy">Quién soy</a>
+            <a href="#proyectos" class="nav__link" data-seccion="proyectos">Proyectos</a>
+            <a href="#contacto" class="nav__link" data-seccion="contacto">Contacto</a>
+        </nav>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span><span></span>
+        </button>
+        <button class="tema" id="tema" aria-label="Cambiar a modo oscuro" aria-pressed="false">&#9790;</button>
+        <div class="progreso" id="progreso" aria-hidden="true"></div>
+    </header>
+
+    <main>
+        <!-- INICIO -->
+        <section class="hero" id="inicio">
+            <img class="hero__bg" src="img/p01_1.jpg" alt="Ilustración de Paula Moreno en un paisaje de montañas">
+            <div class="hero__marca">
+                <img src="img/logo_pavis.png" alt="PAVIS">
+                <p>VISUAL<br>STUDIO</p>
+            </div>
+        </section>
+
+        <!-- QUIÉN SOY -->
+        <section class="quien reveal" id="quien-soy">
+            <div class="quien__foto">
+                <img src="img/p02_1.png" alt="Retrato en blanco y negro de Paula">
+            </div>
+            <div class="quien__texto">
+                <h2 class="titulo titulo--xl">Soy Paula</h2>
+                <svg class="trazo" viewBox="0 0 240 90" aria-hidden="true">
+                    <path d="M8 62 C 30 8, 52 84, 82 38 S 132 12, 154 52 S 200 78, 232 22" />
+                </svg>
+                <p>Una exploradora visual que encuentra en el diseño gráfico una forma de narrar <strong>ideas con identidad, ritmo y emoción.</strong> Me enfoco en <strong>branding, diseño editorial y comunicación corporativa</strong>, donde cada proyecto es una oportunidad para crear universos visuales coherentes, <strong>auténticos y memorables.</strong> Creo en el poder de una buena composición, en el equilibrio entre lo funcional y lo estético, y en el diseño como puente entre las marcas y las personas.</p>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section class="habilidades reveal" id="habilidades">
+            <div class="habilidades__contenido">
+                <h2 class="titulo titulo--xl">Habilidades</h2>
+
+                <div class="habilidades__bloque">
+                    <div>
+                        <h3>Diseño gráfico</h3>
+                        <p>Experiencia en diseño gráfico utilizando Adobe Illustrator, Photoshop, InDesign y en general la suite de Adobe, creando piezas visuales profesionales para branding y proyectos editoriales.</p>
+                    </div>
+                    <ul class="iconos" aria-label="Programas de diseño">
+                        <li class="icono">Ai</li>
+                        <li class="icono">Ps</li>
+                        <li class="icono">Id</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__bloque habilidades__bloque--inverso">
+                    <ul class="iconos iconos--glow" aria-label="Programas de video">
+                        <li class="icono">Pr</li>
+                        <li class="icono icono--capcut" aria-label="CapCut">
+                            <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 14h28l20-8M8 50h28l20 8"/>
+                                <path d="M8 14v36M56 6 22 32l34 26"/>
+                            </svg>
+                        </li>
+                    </ul>
+                    <div>
+                        <h3>Contenido dinámico</h3>
+                        <p>Manejo de edición de video en CapCut y Premiere Pro, desarrollando contenido dinámico y creativo para plataformas digitales.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="habilidades__foto">
+                <img src="img/p03_2.jpg" alt="Paula pintando frente a un caballete">
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section class="proyectos reveal" id="proyectos">
+            <h2 class="titulo titulo--xl">Proyectos</h2>
+            <p>¡Aquí puedes conocer los proyectos en los que he trabajado!, da clic en el que más te interese.</p>
+            <ul class="pills">
+                <li><a class="pill" href="#packaging">Packaging</a></li>
+                <li><a class="pill" href="#editorial">Editorial</a></li>
+                <li><a class="pill" href="#ilustracion">Ilustración</a></li>
+                <li><a class="pill" href="#corporativo">Corporativo</a></li>
+                <li><a class="pill" href="#audiovisual">Audiovisual</a></li>
+            </ul>
+        </section>
+
+        <!-- PACKAGING -->
+        <div class="franja" aria-hidden="true">LO TUYO, HECHO ARTE</div>
+        <section class="categoria categoria--packaging reveal" id="packaging">
+            <div class="categoria__intro">
+                <h2 class="titulo titulo--lg">Packaging</h2>
+                <p>Si esta área es de tu interés, en esta sección conocerás los proyectos que he trabajado:</p>
+            </div>
+        </section>
+
+        <section class="bacata reveal">
+            <img class="bacata__logo" src="img/p06_1.png" alt="BACATÁ">
+            <p>A 2.600 metros más cerca de las nubes, nació <strong>Bogotá</strong>, una ciudad marcada por la bruma, el frío y la calidez de su gente. Allí, donde los <strong>cerros orientales</strong> custodian la Sabana y la historia muisca aún susurra en cada calle, surge <strong>BACATÁ</strong>, una cerveza que honra ese <strong>espíritu rolo orgulloso.</strong></p>
+            <p>Inspirada en el aroma a café recién colado en las mañanas frías hasta la silueta inconfundible de Monserrate recortada contra un cielo gris, BACATÁ es una <strong>Oatmeal Coffee Stout</strong> que abraza la tradición artesanal con sabores de altura.</p>
+        </section>
+
+        <section class="identidad reveal">
+            <ul class="tipografias">
+                <li><span class="tipo tipo--naranja"><img src="img/p07_1.png" alt="Aa"></span>Blenny Black</li>
+                <li><span class="tipo tipo--azul"><img src="img/p07_2.png" alt="Aa"></span>Wayfinder CF</li>
+                <li><span class="tipo tipo--cafe"><img src="img/p07_3.png" alt="AA"></span>Synthemesc Regular</li>
+            </ul>
+            <div class="identidad__paleta">
+                <ul class="paleta" aria-label="Paleta de colores">
+                    <li style="background:#0f3a66"></li>
+                    <li style="background:#ea5b10"></li>
+                    <li style="background:#96351d"></li>
+                    <li style="background:#faefc9"></li>
+                </ul>
+                <p>La identidad visual de <strong>BACATÁ</strong> se inspira tanto en el paisaje bogotano como en los matices de su cultura y sus sabores. Cada color ha sido elegido cuidadosamente para evocar sensaciones auténticas y crear una experiencia visual que <strong>conecte con nuestra esencia artesanal.</strong></p>
+            </div>
+        </section>
+
+        <section class="lata reveal">
+            <img class="lata__desplegado" src="img/p08_1.png" alt="Etiqueta desplegada de la lata BACATÁ">
+        </section>
+
+        <section class="lata3d reveal" id="lata3d">
+            <h3 class="subtitulo">Gira la lata</h3>
+            <div class="lata3d__escena" id="lata3dEscena">
+                <!-- Si el navegador no puede mostrar 3D, queda esta imagen -->
+                <img class="lata3d__respaldo" src="img/p09_3.png" alt="Lata BACATÁ, vista frontal">
+            </div>
+            <p class="lata3d__ayuda" id="lata3dAyuda">Arrastra para girarla</p>
+            <div class="lata3d__vistas" role="group" aria-label="Vistas de la lata">
+                <button type="button" data-u="0.5">Frente</button>
+                <button type="button" data-u="0.19">Grano de café</button>
+                <button type="button" data-u="0.84">Ingredientes</button>
+                <button type="button" data-u="0.02">Código de barras</button>
+            </div>
+        </section>
+
+        <section class="latas reveal">
+            <img src="img/p09_1.png" alt="Lata BACATÁ, vista frontal">
+            <img src="img/p09_2.png" alt="Lata BACATÁ, vista del grano de café">
+            <img src="img/p09_3.png" alt="Lata BACATÁ, vista de ingredientes">
+            <img src="img/p08_2.png" alt="Lata BACATÁ, vista del logo">
+        </section>
+
+        <section class="dragonfly reveal">
+            <div class="dragonfly__texto">
+                <img src="img/p10_1.png" alt="Dragonfly lök">
+                <p>Dragonfly Wine explora cómo un símbolo de marca puede evolucionar hasta convertirse en un elemento de diseño funcional y formar parte del propio ritual del vino. La idea central gira en torno al icono de la libélula, cuya cola se estiliza con la forma de un sacacorchos, transformando una forma natural en una herramienta refinada. Es la colaboración entre una marca de vino y una marca de chocolates.</p>
+            </div>
+            <div class="dragonfly__mockups">
+                <img src="img/p10_2.png" alt="Caja de chocolates Dragonfly lök">
+                <img src="img/p10_3.png" alt="Empaques de chocolate Dragonfly lök">
+            </div>
+            <div class="dragonfly__fotos">
+                <img src="img/p11_2.png" alt="Libélula dorada convertida en sacacorchos">
+                <img src="img/p11_1.jpg" alt="Caja de chocolates Dragonfly lök">
+            </div>
+                    <div class="nav-proyecto">
+                <a class="volver" href="#proyectos"><span aria-hidden="true">↑</span> Volver a Proyectos</a>
+                <a class="siguiente" href="#editorial">Siguiente: Editorial <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- EDITORIAL -->
+        <div class="franja" aria-hidden="true">LO TUYO, HECHO ARTE</div>
+        <section class="categoria categoria--editorial reveal" id="editorial">
+            <div class="categoria__intro">
+                <h2 class="titulo titulo--lg">Editorial</h2>
+                <p>Si esta área es de tu interés, en esta sección conocerás los proyectos que he trabajado:</p>
+            </div>
+        </section>
+
+        <section class="revista reveal">
+            <img class="revista__portada" src="img/p13_1.jpg" alt="Revista Tierradentro: Los hipogeos">
+            <p>Para este proyecto de revista, se trabajó en base a la investigación de la cultura “Tierradentro” de Colombia.<br><br>La intención de la revista era contar un poco sobre su historia, tradiciones, colores y elementos representativos.</p>
+        </section>
+
+        <section class="paginas reveal">
+            <img src="img/p14_1.jpg" alt="Revista Tierradentro: El pueblo y su origen">
+            <img src="img/p14_2.jpg" alt="Revista Tierradentro: Arte y símbolos">
+            <div class="paginas__doble">
+                <img src="img/p15_1.jpg" alt="Revista Tierradentro: Naturaleza sagrada, página izquierda">
+                <img src="img/p15_2.jpg" alt="Revista Tierradentro: Naturaleza sagrada, página derecha">
+            </div>
+                    <div class="nav-proyecto">
+                <a class="volver" href="#proyectos"><span aria-hidden="true">↑</span> Volver a Proyectos</a>
+                <a class="siguiente" href="#ilustracion">Siguiente: Ilustración <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- ILUSTRACIÓN -->
+        <div class="franja" aria-hidden="true">LO TUYO, HECHO ARTE</div>
+        <section class="categoria categoria--ilustracion reveal" id="ilustracion">
+            <div class="categoria__intro">
+                <h2 class="titulo titulo--lg">Ilustración</h2>
+                <p>Si esta área es de tu interés, en esta sección conocerás los proyectos que he trabajado:</p>
+            </div>
+        </section>
+
+        <section class="ilustraciones reveal">
+            <div class="fila">
+                <img src="img/p17_2.jpg" alt="Afiche del jaguar">
+                <img src="img/p17_1.jpg" alt="Afiche del loro orejiamarillo">
+                <img src="img/p17_3.jpg" alt="Afiche de la rana dorada">
+            </div>
+            <p class="ilustraciones__nota">Piezas gráficas inspiradas en animales que se encuentran en vía de extinción en Colombia, ilustraciones <strong>realizadas por mí.</strong></p>
+
+            <h3 class="subtitulo">Práctica libre</h3>
+            <div class="fila fila--libre">
+                <img src="img/p18_2.jpg" alt="Ilustración de un gato naranja">
+                <img src="img/p18_3.jpg" alt="Ilustración de una chica entre plantas">
+                <img src="img/p18_1.jpg" alt="Ilustración de Alicia con la botella Drink me">
+            </div>
+                    <div class="nav-proyecto">
+                <a class="volver" href="#proyectos"><span aria-hidden="true">↑</span> Volver a Proyectos</a>
+                <a class="siguiente" href="#corporativo">Siguiente: Corporativo <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- CORPORATIVO -->
+        <div class="franja" aria-hidden="true">LO TUYO, HECHO ARTE</div>
+        <section class="categoria categoria--corporativo reveal" id="corporativo">
+            <div class="categoria__intro">
+                <h2 class="titulo titulo--lg">Corporativo</h2>
+                <p>Si esta área es de tu interés, en esta sección conocerás los proyectos que he trabajado:</p>
+            </div>
+        </section>
+
+        <section class="corporativo reveal">
+            <figure>
+                <img src="img/p20_1.png" alt="Pieza contra el bullying para ScotiaGBS">
+                <figcaption>Piezas gráficas de comunicación interna para la empresa ScotiaGBS</figcaption>
+            </figure>
+            <figure>
+                <img src="img/p21_1.png" alt="Pieza de políticas de seguridad para ScotiaGBS">
+                <figcaption>Piezas gráficas de comunicación interna para la empresa ScotiaGBS</figcaption>
+            </figure>
+            <figure class="corporativo__carrusel">
+                <div class="carrusel">
+                    <img src="img/p22_1.png" alt="Carrusel de Instagram: ¿Primera cita en Pa’pikar?">
+                    <img src="img/p22_2.png" alt="Carrusel de Instagram: Aquí el tacaño no se arrepiente de pagar una triple">
+                    <img src="img/p22_3.png" alt="Carrusel de Instagram: ¡Te esperamos!">
+                </div>
+                <figcaption>Carrusel de Instagram para marca de restaurante “Pa’pikar carne al barril”</figcaption>
+            </figure>
+                    <div class="nav-proyecto">
+                <a class="volver" href="#proyectos"><span aria-hidden="true">↑</span> Volver a Proyectos</a>
+                <a class="siguiente" href="#audiovisual">Siguiente: Audiovisual <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- AUDIOVISUAL -->
+        <div class="franja" aria-hidden="true">LO TUYO, HECHO ARTE</div>
+        <section class="categoria categoria--audiovisual reveal" id="audiovisual">
+            <div class="categoria__intro">
+                <h2 class="titulo titulo--lg">Audiovisual</h2>
+                <p>Si esta área es de tu interés, en esta sección conocerás los proyectos que he trabajado:</p>
+            </div>
+        </section>
+
+        <section class="audiovisual reveal">
+            <div class="audiovisual__celular">
+                <img src="img/p24_1.jpg" alt="Video de redes sociales de Scotiabank GBS en un celular">
+            </div>
+            <p>Edición de video realizado para las redes sociales de Scotiabank GBS.</p>
+            <img class="audiovisual__animacion" src="img/p25_1.jpg" alt="Animación de personaje al atardecer">
+                    <div class="nav-proyecto">
+                <a class="volver" href="#proyectos"><span aria-hidden="true">↑</span> Volver a Proyectos</a>
+                <a class="siguiente" href="#contacto">Siguiente: Contacto <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contacto reveal" id="contacto">
+            <h2 class="contacto__titulo">Trabajemos<br><span>juntos</span></h2>
+            <img class="contacto__foto" src="img/p26_1.png" alt="Ilustración de Paula">
+            <div class="contacto__datos">
+                <a href="mailto:paulamoreno.diseno@gmail.com">paulamoreno.diseno@gmail.com</a>
+                <a href="https://www.instagram.com/pauddinary" target="_blank" rel="noopener">@pauddinary</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">LO TUYO, HECHO ARTE</footer>
+
+    <!-- Visor de imágenes -->
+    <div class="visor" id="visor" hidden>
+        <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar">&times;</button>
+        <button class="visor__flecha visor__flecha--prev" id="visorPrev" aria-label="Imagen anterior">&#8249;</button>
+        <img id="visorImg" src="" alt="">
+        <button class="visor__flecha visor__flecha--next" id="visorNext" aria-label="Imagen siguiente">&#8250;</button>
+        <p class="visor__info" id="visorInfo"></p>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/lata3d.js"></script>
+</body>
+</html>
